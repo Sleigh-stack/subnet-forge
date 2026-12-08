@@ -49,8 +49,17 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _safe_stdout() -> None:
+    """Use UTF-8 where possible; legacy Windows consoles default to cp1252."""
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):  # pragma: no cover
+        pass
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     args = build_parser().parse_args(argv)
+    _safe_stdout()
 
     try:
         if args.command == "info":

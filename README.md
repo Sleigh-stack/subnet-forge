@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/Sleigh-stack/subnet-forge/actions/workflows/ci.yml/badge.svg)](https://github.com/Sleigh-stack/subnet-forge/actions/workflows/ci.yml)
 [![Tests](https://img.shields.io/badge/tests-56%20passing-2dd4bf)](tests)
-[![Python](https://img.shields.io/badge/python-3.9%2B-4f8ef7)](https://www.python.org)
+[![Python](https://img.shields.io/badge/python-3.10%2B-4f8ef7)](https://www.python.org)
 [![Dependencies](https://img.shields.io/badge/runtime%20deps-none-34d399)](#design-notes)
 [![License](https://img.shields.io/badge/license-MIT-22c55e)](LICENSE)
 
@@ -31,10 +31,10 @@ Plan for 10.20.0.0/22
 
 label  cidr           wanted  usable  waste  range
 -----  -------------  ------  ------  -----  -----------------------
-web    10.20.0.0/23   400     510     110    10.20.0.1 → 10.20.1.254
-api    10.20.2.0/24   180     254     74     10.20.2.1 → 10.20.2.254
-db     10.20.3.0/26   40      62      22     10.20.3.1 → 10.20.3.62
-mgmt   10.20.3.64/28  12      14      2      10.20.3.65 → 10.20.3.78
+web    10.20.0.0/23   400     510     110    10.20.0.1 -> 10.20.1.254
+api    10.20.2.0/24   180     254     74     10.20.2.1 -> 10.20.2.254
+db     10.20.3.0/26   40      62      22     10.20.3.1 -> 10.20.3.62
+mgmt   10.20.3.64/28  12      14      2      10.20.3.65 -> 10.20.3.78
 ```
 
 ## Commands

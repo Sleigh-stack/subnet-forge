@@ -57,7 +57,7 @@ def test_parse_requests_rejects_duplicate_labels() -> None:
 def test_allocate_fits_requests_without_overlap() -> None:
     plan = allocate(parse("10.0.0.0/24"), [("web", 50), ("db", 10), ("mgmt", 6)])
 
-    # Best fit: 50 hosts → /26, 10 hosts → /28, 6 hosts → /29 (exactly 6 usable).
+    # Best fit: 50 hosts -> /26, 10 hosts -> /28, 6 hosts -> /29 (exactly 6 usable).
     cidrs = {allocation.label: allocation.network.cidr for allocation in plan.allocations}
     assert cidrs == {"web": "10.0.0.0/26", "db": "10.0.0.64/28", "mgmt": "10.0.0.80/29"}
 

@@ -38,8 +38,8 @@ def render_info(network: Network) -> str:
             "",
             f"  netmask        {network.netmask}",
             f"  wildcard       {network.wildcard}",
-            f"  address range  {network.network.network_address} → {network.broadcast}",
-            f"  usable hosts   {network.first_host} → {network.last_host} ({network.host_count})",
+            f"  address range  {network.network.network_address} -> {network.broadcast}",
+            f"  usable hosts   {network.first_host} -> {network.last_host} ({network.host_count})",
             f"  total          {network.total_addresses} addresses",
         ]
     )
@@ -56,7 +56,7 @@ def render_plan(plan: Plan) -> str:
     rows = [
         (allocation.label, allocation.network.cidr, allocation.requested_hosts,
          allocation.network.host_count, allocation.waste,
-         f"{allocation.network.first_host} → {allocation.network.last_host}")
+         f"{allocation.network.first_host} -> {allocation.network.last_host}")
         for allocation in sorted(plan.allocations, key=lambda item: item.network.network)
     ]
     body = table(["label", "cidr", "wanted", "usable", "waste", "range"], rows)

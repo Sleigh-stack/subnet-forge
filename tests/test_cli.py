@@ -12,7 +12,7 @@ def test_info(capsys: pytest.CaptureFixture[str]) -> None:
     output = capsys.readouterr().out
 
     assert "Network 10.0.0.0/24" in output
-    assert "10.0.0.1 → 10.0.0.254 (254)" in output
+    assert "10.0.0.1 -> 10.0.0.254 (254)" in output
 
 
 def test_info_json(capsys: pytest.CaptureFixture[str]) -> None:
